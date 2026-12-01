@@ -47,3 +47,12 @@ probes:
 resources: {}
 podAnnotations: {}
 podLabels: {}
+
+# External Secret configuration for MaaS credentials
+secretStore:
+  name: fake-secret-store
+  kind: ClusterSecretStore
+
+maassecret:
+  refreshInterval: 1h
+  key: fake/smart-router-maas-credentials
