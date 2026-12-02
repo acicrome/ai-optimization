@@ -50,7 +50,7 @@ podLabels: {}
 
 # External Secret configuration for MaaS credentials
 secretStore:
-  name: fake-secret-store
+  name: vault-backend
   kind: ClusterSecretStore
 
 maassecret:
