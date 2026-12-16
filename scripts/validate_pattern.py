@@ -32,6 +32,10 @@ expected_subscriptions = {
         "namespace": "openshift-kueue-operator",
         "source": "redhat-operators",
     },
+    "openshift-cert-manager-operator": {
+        "namespace": "cert-manager-operator",
+        "source": "redhat-operators",
+    },
 }
 
 
