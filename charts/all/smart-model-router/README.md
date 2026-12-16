@@ -13,25 +13,29 @@ probes, pod metadata, resources, and the external Secret reference.
 > [!IMPORTANT]
 > **A valid MaaS API key is required to use the Smart Model Router.**
 >
-> Each user must generate their own MaaS API key and provide it
-> during the Validated Pattern setup.
+> Each user must generate and configure their own MaaS API key
+> before using the application.
 >
 > **The API key is not included in the repository.**
 
-**Required steps:**
+**Required configuration:**
 
 1. Generate a valid **MaaS API key**.
-2. Review the `values-secret.yaml.template` file.
-3. Provide the API key through the configured secret-loading process.
-4. Ensure the credential is available in Vault.
+2. Store the credential securely in Vault using:
+   - **Secret path:** `fake/smart-router-maas-credentials`
+   - **Required field:** `MAAS_API_KEY`
+3. Ensure the `vault-backend` ClusterSecretStore is configured and accessible.
+4. Ensure the External Secrets Operator is available to synchronize the credential.
 
-The External Secrets Operator retrieves the credential from Vault
-and creates the `smart-router-maas-credentials` Kubernetes Secret
-in the `smart-model-router` namespace.
+The Smart Model Router Helm chart includes an `ExternalSecret` resource
+that references the configured Vault backend.
+
+Once the required components are available, the External Secrets Operator
+retrieves the credential and creates the Kubernetes Secret
+`smart-router-maas-credentials` in the `smart-model-router` namespace.
 
 > [!CAUTION]
-> **Never commit actual API keys or populated secret files to Git.**
+> **Never commit MaaS API keys or populated secret files to Git.**
 
 Replace the placeholder MaaS and classifier URLs and retain TLS
 verification wherever possible.
-
