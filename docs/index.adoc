@@ -17,7 +17,7 @@ links:
 ---
 
 :toc:
-:imagesdir: images
+:imagesdir: https://raw.githubusercontent.com/acicrome/ai-optimization/validated-pattern/docs/images
 :_content-type: ASSEMBLY
 include::modules/comm-attributes.adoc[]
 
@@ -74,7 +74,7 @@ The Optimizing AI Infrastructure pattern addresses these challenges with a dual-
 == Solution overview
 
 .Logical architecture
-image::logical-architecture.png[Logical architecture]
+image::https://raw.githubusercontent.com/acicrome/ai-optimization/validated-pattern/docs/images/logical-architecture.png[Logical architecture,link="https://raw.githubusercontent.com/acicrome/ai-optimization/validated-pattern/docs/images/logical-architecture.png"]
 
 The pattern is organized in layers, from the consumers of AI services down to the GPU hardware:
 
