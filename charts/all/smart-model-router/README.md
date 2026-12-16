@@ -1,16 +1,37 @@
-Smart Model Router Helm Chart
-Packages the existing Python/HTML router application with its Namespace, settings/code ConfigMaps, Deployment, Service, and OpenShift Route. The source files are embedded from files/ at render time.
+### Smart Model Router Helm Chart
 
-Values parameterize image, replicas, namespace, service/Route, MaaS URL and TLS verification, model identifiers, classifier endpoint/model/timeouts, probes, pod metadata, resources, and the external Secret reference.
+Packages the existing Python/HTML router application with its Namespace,
+settings/code ConfigMaps, Deployment, Service, and OpenShift Route.
+The source files are embedded from `files/` at render time.
 
-MaaS API Key Configuration
+Values parameterize image, replicas, namespace, service/Route, MaaS URL
+and TLS verification, model identifiers, classifier endpoint/model/timeouts,
+probes, pod metadata, resources, and the external Secret reference.
 
-The Smart Model Router requires a valid MaaS API key. Users must generate their own API key and provide it during the Validated Pattern setup.
+#### 🔑 MaaS API Key Configuration
 
-The repository includes a values-secret.yaml.template file defining the required MAAS_API_KEY field. The credential must be securely loaded into Vault before the Smart Model Router can access MaaS.
+> [!IMPORTANT]
+> **A valid MaaS API key is required to use the Smart Model Router.**
+>
+> Each user must generate their own MaaS API key and provide it
+> during the Validated Pattern setup.
+>
+> **The API key is not included in the repository.**
 
-The External Secrets Operator retrieves the credential from Vault and creates the smart-router-maas-credentials Kubernetes Secret in the smart-model-router namespace.
+**Required steps:**
 
-Actual API keys must never be committed to Git.
+1. Generate a valid **MaaS API key**.
+2. Review the `values-secret.yaml.template` file.
+3. Provide the API key through the configured secret-loading process.
+4. Ensure the credential is available in Vault.
 
-Replace the placeholder MaaS and classifier URLs and retain TLS verification wherever possible.
+The External Secrets Operator retrieves the credential from Vault
+and creates the `smart-router-maas-credentials` Kubernetes Secret
+in the `smart-model-router` namespace.
+
+> [!CAUTION]
+> **Never commit actual API keys or populated secret files to Git.**
+
+Replace the placeholder MaaS and classifier URLs and retain TLS
+verification wherever possible.
+
